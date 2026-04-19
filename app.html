@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Weather App</title>
+
+</head>
+<body>
+
+    <div class="weather-box">
+        <h1>Weather web</h1>
+        
+        <input type="text" id="city" placeholder="Enter city name">
+        <button onclick="getWeather()">Get Temp</button>
+        
+        <h2 id="result"></h2>
+    </div>
+
+<script>
+function getWeather() {
+
+    var cityName = document.getElementById("city").value;
+
+    var apiKey = "76072b1b50813df135ae3fbc919728bb";
+
+    var url = "https://api.openweathermap.org/data/2.5/weather?q="
+              + cityName +
+              "&appid=76072b1b50813df135ae3fbc919728bb&units=metric";
+
+    fetch(url)
+    .then(function(response) {
+        return response.json();
+    })
+    .then(function(data) {
+        var temperature = data.main.temp;
+        document.getElementById("result").innerHTML =
+            "Temperature in " + cityName + " is " + temperature + "°C";
+    });
+
+}
+</script>
+
+</body>
+</html>
